@@ -1,5 +1,6 @@
 package racingcar
 
+import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
@@ -31,5 +32,12 @@ class CarTest {
         assertThatThrownBy { Car(name) }
             .isInstanceOf(IllegalArgumentException::class.java)
             .hasMessage("자동차 이름은 5자 이하여야 합니다.")
+    }
+
+    @Test
+    fun `자동차는 초기 위치 0으로 생성된다`() {
+        val name = Name("pobi")
+        val car = Car(name)
+        assertThat(car.position.value).isEqualTo(0)
     }
 }

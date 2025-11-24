@@ -1,7 +1,8 @@
 package racingcar
 
 class Car (
-    name: Name
+    val name: Name,
+    var position: Position = Position(START_POSITION),
 ) {
     init {
         validate(name)
@@ -15,5 +16,6 @@ class Car (
 
     companion object {
         private const val MAX_NAME_LENGTH = 5
+        private const val START_POSITION = 0
     }
 }
