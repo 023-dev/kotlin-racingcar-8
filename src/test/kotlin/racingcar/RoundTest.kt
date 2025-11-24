@@ -38,7 +38,7 @@ class RoundTest {
         // expected
         assertThatThrownBy { Round.of(0) }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessage("시도할 횟수는 최소 1번 이상이어야 해요.")
+            .hasMessageContaining(ExceptionMessage.INVALID_ROUND_MIN.getMessage(1))
     }
 
     @Test
@@ -46,7 +46,7 @@ class RoundTest {
         // expected
         assertThatThrownBy { Round.of(101) }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessage("시도할 횟수는 최대 100번까지 가능해요.")
+            .hasMessageContaining(ExceptionMessage.INVALID_ROUND_MAX.getMessage(100))
     }
 
     @Test
