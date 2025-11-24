@@ -8,6 +8,10 @@ class Cars private constructor(
         validateDuplicateCarNames(cars)
     }
 
+    fun moveAll(movingRule: MovingRule) {
+        cars.forEach { car -> car.move(movingRule) }
+    }
+
     private fun validateCarCount(cars: List<Car>) {
         require(cars.size >= MIN_CAR_COUNT) {
             ExceptionMessage.INVALID_CAR_COUNT_MIN.getMessage(MIN_CAR_COUNT)

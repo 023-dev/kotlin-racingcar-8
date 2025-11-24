@@ -83,4 +83,43 @@ class CarsTest {
             .isInstanceOf(IllegalArgumentException::class.java)
             .hasMessage("자동차 이름은 중복될 수 없어요.")
     }
+
+    @Test
+    fun `모든 자동차를 이동시킬 수 있다`() {
+        // given
+        val carList = listOf(
+            Car(Name("pobi")),
+            Car(Name("woni"))
+        )
+        val cars = Cars.of(carList)
+        val alwaysMovable = MovingRule { true }
+
+        // when
+        cars.moveAll(alwaysMovable)
+
+        // then
+        carList.forEach { car ->
+            assertThat(car.position.value).isEqualTo(1)
+        }
+    }
+
+    @Test
+    fun `이동 불가능한 경우 자동차가 정지한다`() {
+        // given
+        val carList = listOf(
+            Car(Name("pobi")),
+            Car(Name("woni")),
+            Car(Name("jun"))
+        )
+        val cars = Cars.of(carList)
+        val neverMovable = MovingRule { false }
+
+        // when
+        cars.moveAll(neverMovable)
+
+        // then
+        carList.forEach { car ->
+            assertThat(car.position.value).isEqualTo(0)
+        }
+    }
 }
