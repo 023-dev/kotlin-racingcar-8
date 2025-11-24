@@ -14,6 +14,7 @@ class NameTest {
 
     @Test
     fun `이름은 문자열로 생성한다`() {
+        // expected
         assertDoesNotThrow {
             Name("pobi")
         }
@@ -22,10 +23,12 @@ class NameTest {
     @ParameterizedTest
     @ValueSource(strings = ["", " ", "\n"])
     fun `이름은 공백일 경우 예외가 발생한다`(value: String) {
+        // given
         val exception = assertThrows<IllegalArgumentException> {
             Name(value)
         }
 
+        // expected
         assertEquals(INVALID_NAME_LENGTH.getMessage(), exception.message)
     }
 }
