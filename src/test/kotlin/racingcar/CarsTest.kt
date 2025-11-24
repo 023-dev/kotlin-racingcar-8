@@ -29,7 +29,7 @@ class CarsTest {
         // expected
         assertThatThrownBy { Cars.of(carList) }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessage("경주를 하기 위해서는 자동차가 최소 2대 이상 있어야해요.")
+            .hasMessageContaining(ExceptionMessage.INVALID_CAR_COUNT_MIN.getMessage(2))
     }
 
     @Test
@@ -40,7 +40,7 @@ class CarsTest {
         // expected
         assertThatThrownBy { Cars.of(carList) }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessage("경주를 하기 위해서는 자동차가 최소 2대 이상 있어야해요.")
+            .hasMessageContaining(ExceptionMessage.INVALID_CAR_COUNT_MIN.getMessage(2))
     }
 
     @Test
@@ -51,7 +51,7 @@ class CarsTest {
         // expected
         assertThatThrownBy { Cars.of(carList) }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessage("자동차는 최대 10대까지 생성할 수 있어요.")
+            .hasMessageContaining(ExceptionMessage.INVALID_CAR_COUNT_MAX.getMessage(10))
     }
 
     @Test
@@ -65,7 +65,7 @@ class CarsTest {
         // expected
         assertThatThrownBy { Cars.of(carList) }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessage("자동차 이름은 중복될 수 없어요.")
+            .hasMessage(ExceptionMessage.DUPLICATE_CAR_NAMES.getMessage())
     }
 
     @Test
@@ -81,7 +81,7 @@ class CarsTest {
         // expected
         assertThatThrownBy { Cars.of(carList) }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessage("자동차 이름은 중복될 수 없어요.")
+            .hasMessage(ExceptionMessage.DUPLICATE_CAR_NAMES.getMessage())
     }
 
     @Test
