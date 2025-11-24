@@ -43,4 +43,58 @@ class CarTest {
         // then
         assertThat(car.position.value).isEqualTo(0)
     }
+
+    @Test
+    fun `이동 가능한 경우 자동차가 전진한다`() {
+        // given
+        val car = Car(Name("pobi"))
+        val alwaysMovable = MovingRule { true }
+
+        // when
+        car.move(alwaysMovable)
+
+        // then
+        assertThat(car.position.value).isEqualTo(1)
+    }
+
+    @Test
+    fun `이동 불가능한 경우 자동차가 정지한다`() {
+        // given
+        val car = Car(Name("pobi"))
+        val neverMovable = MovingRule { false }
+
+        // when
+        car.move(neverMovable)
+
+        // then
+        assertThat(car.position.value).isEqualTo(0)
+    }
+
+    @Test
+    fun `여러 번 이동 가능한 경우 위치가 누적된다`() {
+        // given
+        val car = Car(Name("pobi"))
+        val alwaysMovable = MovingRule { true }
+
+        // when
+        car.move(alwaysMovable)
+        car.move(alwaysMovable)
+        car.move(alwaysMovable)
+
+        // then
+        assertThat(car.position.value).isEqualTo(3)
+    }
+
+    @Test
+    fun `RandomMovingRule로 자동차를 이동할 수 있다`() {
+        // given
+        val car = Car(Name("pobi"))
+        val randomRule = RandomMovingRule.create()
+
+        // when
+        car.move(randomRule)
+
+        // then
+        assertThat(car.position.value).isGreaterThanOrEqualTo(0)
+    }
 }

@@ -14,6 +14,12 @@ class Car (
         }
     }
 
+    fun move(movingRule: MovingRule) {
+        if (movingRule.movable()) {
+            position = position.increase()
+        }
+    }
+
     companion object {
         private const val MAX_NAME_LENGTH = 5
         private const val START_POSITION = 0
