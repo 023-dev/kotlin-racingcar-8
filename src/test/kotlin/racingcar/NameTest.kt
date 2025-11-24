@@ -14,7 +14,6 @@ class NameTest {
 
     @Test
     fun `이름은 문자열로 생성한다`() {
-        // expected
         assertDoesNotThrow {
             Name("pobi")
         }
