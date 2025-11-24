@@ -1,6 +1,6 @@
-package racingcar
+package racingcar.model
 
-import racingcar.ExceptionMessage.*
+import racingcar.exception.ExceptionMessage.*
 
 data class Name (
     val value: String

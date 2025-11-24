@@ -1,7 +1,6 @@
 package racingcar.view
 
-import racingcar.Car
-import racingcar.Cars
+import racingcar.model.Car
 
 class OutputView {
 

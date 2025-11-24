@@ -1,6 +1,6 @@
 package racingcar.dto
 
-import racingcar.ExceptionMessage
+import racingcar.exception.ExceptionMessage
 
 data class RoundRequest(
     val round: Int

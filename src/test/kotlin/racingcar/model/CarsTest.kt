@@ -1,9 +1,10 @@
-package racingcar
+package racingcar.model
 
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
+import racingcar.exception.ExceptionMessage
 
 class CarsTest {
 
