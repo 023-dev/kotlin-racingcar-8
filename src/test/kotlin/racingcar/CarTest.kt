@@ -97,4 +97,14 @@ class CarTest {
         // then
         assertThat(car.position.value).isGreaterThanOrEqualTo(0)
     }
+
+    @Test
+    fun `특정 위치에 있는지 확인할 수 있다`() {
+        // given
+        val car = Car(Name("pobi"), Position(3))
+
+        // expected
+        assertThat(car.isAt(Position(3))).isTrue
+        assertThat(car.isAt(Position(5))).isFalse
+    }
 }

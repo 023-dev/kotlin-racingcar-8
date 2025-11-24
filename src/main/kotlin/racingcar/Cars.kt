@@ -12,6 +12,15 @@ class Cars private constructor(
         cars.forEach { car -> car.move(movingRule) }
     }
 
+    fun findAllByPosition(position: Position): List<Car> {
+        return cars.filter { car -> car.isAt(position) }
+    }
+
+    fun getMaxPosition(): Position {
+        return cars.maxOfOrNull { it.position }
+            ?: throw IllegalArgumentException(ExceptionMessage.NO_CARS.getMessage())
+    }
+
     private fun validateCarCount(cars: List<Car>) {
         require(cars.size >= MIN_CAR_COUNT) {
             ExceptionMessage.INVALID_CAR_COUNT_MIN.getMessage(MIN_CAR_COUNT)

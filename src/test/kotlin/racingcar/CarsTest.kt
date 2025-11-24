@@ -122,4 +122,53 @@ class CarsTest {
             assertThat(car.position.value).isEqualTo(0)
         }
     }
+
+    @Test
+    fun `특정 위치의 자동차들을 찾을 수 있다`() {
+        // given
+        val car1 = Car(Name("pobi"), Position(3))
+        val car2 = Car(Name("woni"), Position(3))
+        val car3 = Car(Name("jun"), Position(5))
+        val cars = Cars.of(listOf(car1, car2, car3))
+
+        // when
+        val result = cars.findAllByPosition(Position(3))
+
+        // then
+        assertThat(result).hasSize(2)
+        assertThat(result).containsExactlyInAnyOrder(car1, car2)
+    }
+
+    @Test
+    fun `최대 위치를 구할 수 있다`() {
+        // given
+        val car1 = Car(Name("pobi"), Position(3))
+        val car2 = Car(Name("woni"), Position(5))
+        val car3 = Car(Name("jun"), Position(2))
+        val cars = Cars.of(listOf(car1, car2, car3))
+
+        // when
+        val maxPosition = cars.getMaxPosition()
+
+        // then
+        assertThat(maxPosition).isEqualTo(Position(5))
+    }
+
+    @Test
+    fun `최대 위치에 있는 자동차들을 찾을 수 있다`() {
+        // given
+        val car1 = Car(Name("pobi"), Position(5))
+        val car2 = Car(Name("woni"), Position(3))
+        val car3 = Car(Name("jun"), Position(5))
+        val cars = Cars.of(listOf(car1, car2, car3))
+
+        // when
+        val maxPosition = cars.getMaxPosition()
+        val winners = cars.findAllByPosition(maxPosition)
+
+        // then
+        assertThat(winners).hasSize(2)
+        assertThat(winners).containsExactlyInAnyOrder(car1, car3)
+    }
 }
+
