@@ -7,7 +7,8 @@ enum class ExceptionMessage(private val message: String) {
     INVALID_CAR_COUNT_MAX("자동차는 최대 %d대까지 생성할 수 있어요."),
     DUPLICATE_CAR_NAMES("자동차 이름은 중복될 수 없어요."),
     NO_CARS("자동차를 생성해주세요."),
-    ;
+    EMPTY_INPUT("값을 입력해주세요."),
+    INVALID_NUMBER("숫자를 입력해주세요.");
 
     fun getMessage(): String = message
     fun getMessage(vararg args: Any): String = message.format(*args)
