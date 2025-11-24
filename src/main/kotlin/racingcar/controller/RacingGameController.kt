@@ -1,13 +1,12 @@
 package racingcar.controller
 
-import racingcar.*
 import racingcar.model.Car
 import racingcar.model.Cars
 import racingcar.model.MovingRule
 import racingcar.model.Name
+import racingcar.model.RacingGame
 import racingcar.model.RandomMovingRule
 import racingcar.model.Round
-import racingcar.model.RacingGame
 import racingcar.view.InputView
 import racingcar.view.OutputView
 
