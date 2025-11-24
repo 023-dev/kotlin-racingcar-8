@@ -21,6 +21,10 @@ class Cars private constructor(
             ?: throw IllegalArgumentException(ExceptionMessage.NO_CARS.getMessage())
     }
 
+    fun getCars(): List<Car> {
+        return cars
+    }
+
     private fun validateCarCount(cars: List<Car>) {
         require(cars.size >= MIN_CAR_COUNT) {
             ExceptionMessage.INVALID_CAR_COUNT_MIN.getMessage(MIN_CAR_COUNT)

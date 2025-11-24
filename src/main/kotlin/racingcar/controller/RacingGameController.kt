@@ -14,8 +14,15 @@ class RacingGameController(
         val round = getRounds()
         val movingRule = getMovingRule()
 
+        val racingGame = RacingGame(cars, movingRule, round)
         outputView.printResultTitle()
 
+        while (racingGame.playable()) {
+            racingGame.play()
+            outputView.printRoundResult(racingGame.getRoundResult())
+        }
+
+        outputView.printWinners(racingGame.getWinners())
     }
 
     private fun getCars(): Cars {
