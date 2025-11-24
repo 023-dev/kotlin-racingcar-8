@@ -1,0 +1,86 @@
+package racingcar
+
+import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertDoesNotThrow
+
+class CarsTest {
+
+    @Test
+    fun `Cars를 생성할 수 있다`() {
+        // given
+        val carList = listOf(
+            Car(Name("pobi")),
+            Car(Name("woni"))
+        )
+
+        // expected
+        assertDoesNotThrow {
+            Cars.of(carList)
+        }
+    }
+
+    @Test
+    fun `자동차가 2대 미만이면 예외가 발생한다`() {
+        // given
+        val carList = listOf(Car(Name("pobi")))
+
+        // expected
+        assertThatThrownBy { Cars.of(carList) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessage("경주를 하기 위해서는 자동차가 최소 2대 이상 있어야해요.")
+    }
+
+    @Test
+    fun `자동차가 0대이면 예외가 발생한다`() {
+        // given
+        val carList = emptyList<Car>()
+
+        // expected
+        assertThatThrownBy { Cars.of(carList) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessage("경주를 하기 위해서는 자동차가 최소 2대 이상 있어야해요.")
+    }
+
+    @Test
+    fun `자동차가 10대를 초과하면 예외가 발생한다`() {
+        // given
+        val carList = (1..11).map { Car(Name("car$it")) }
+
+        // expected
+        assertThatThrownBy { Cars.of(carList) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessage("자동차는 최대 10대까지 생성할 수 있어요.")
+    }
+
+    @Test
+    fun `자동차 이름이 중복되면 예외가 발생한다`() {
+        // given
+        val carList = listOf(
+            Car(Name("pobi")),
+            Car(Name("pobi"))
+        )
+
+        // expected
+        assertThatThrownBy { Cars.of(carList) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessage("자동차 이름은 중복될 수 없어요.")
+    }
+
+    @Test
+    fun `여러 자동차 이름이 중복되면 예외가 발생한다`() {
+        // given
+        val carList = listOf(
+            Car(Name("pobi")),
+            Car(Name("woni")),
+            Car(Name("pobi")),
+            Car(Name("jun"))
+        )
+
+        // expected
+        assertThatThrownBy { Cars.of(carList) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessage("자동차 이름은 중복될 수 없어요.")
+    }
+}
